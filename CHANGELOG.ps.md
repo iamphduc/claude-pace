@@ -8,6 +8,11 @@ The established PowerShell visual differences from bash (bracket bar, ASCII pace
 signs, compact countdown, token count, etc.) are documented in
 [.claude/powershell.md](.claude/powershell.md) under "Visual diffs from bash".
 
+## Unreleased
+
+- Use the bash context color thresholds for the bar: green below 40%, yellow
+  40–69%, red at 70% or more (was yellow at 70%, red at 90%).
+
 ## Synced to upstream 0.9.4
 
 - Port the auto-compact first-frame fix (upstream 0.9.2, issue #15 follow-up). CC

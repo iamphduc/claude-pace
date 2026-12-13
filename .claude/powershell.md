@@ -8,7 +8,7 @@ Wire: `pwsh -NoProfile -File <path>/claude-pace.ps1` in `statusLine.command`.
 
 Tuned for Windows terminals (Consolas, OEM codepages):
 
-- Bar `[###-------]` — brackets share threshold color (vs `█░`).
+- Bar `[###-------]` — brackets share threshold color (vs `█░`). Thresholds match bash: green < 40%, yellow 40–69%, red ≥ 70%.
 - Pace delta `(+51%)` red / `(-6%)` green — paren-wrapped ASCII signs (vs Unicode `⇡⇣` which fail in many Win fonts).
 - Countdown compact `1h32m` / `2d4h` (vs largest unit only).
 - Primary `%` bold (`\e[1m`).
