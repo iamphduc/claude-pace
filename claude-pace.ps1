@@ -127,7 +127,9 @@ if ($ML.Length -gt 28) {
 $F = [int][math]::Floor($PCT / 10)
 if ($F -lt 0) { $F = 0 }
 if ($F -gt 10) { $F = 10 }
-$BC = if ($PCT -ge 90) { $R } elseif ($PCT -ge 70) { $Y } else { $G }
+# Context color: green < 40%, yellow 40-69%, red >= 70%. Quality drops as context
+# grows, and red at 70% leaves time to /compact before auto-compaction fires.
+$BC = if ($PCT -ge 70) { $R } elseif ($PCT -ge 40) { $Y } else { $G }
 $BAR = ('#' * $F) + ('-' * (10 - $F))
 
 # ── Cache directory probing (private, user-owned, not a reparse point) ──

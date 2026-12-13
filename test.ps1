@@ -448,6 +448,17 @@ Assert-True "cache record is written to its final path" (Test-Path -LiteralPath 
 $TMPF_LEFTOVERS = @(Get-ChildItem -LiteralPath $TMPF_ROOT -Force -ErrorAction SilentlyContinue | Where-Object { $_.Name -notlike 'claude-sl-git-*' })
 Assert-True "repeated writes leave no temp files in the cache root" ($TMPF_LEFTOVERS.Count -eq 0)
 
+# -- Test 33: context color thresholds (green < 40, yellow 40-69, red >= 70) --
+# Same mapping as bash. Invoke-Statusline strips ANSI, so read the raw output here.
+Write-Host "Test 33: context color thresholds"
+$E = [char]27
+foreach ($c in @(@(39, 32), @(40, 33), @(69, 33), @(70, 31))) {
+    $p = $c[0]; $code = $c[1]
+    $raw = "{`"model`":{`"display_name`":`"Opus`"},`"workspace`":{`"project_dir`":`"$RDIR`"},`"context_window`":{`"used_percentage`":$p,`"context_window_size`":200000}}" |
+        & pwsh -NoProfile -File $script:ScriptPath 2>$null
+    Assert-True "${p}% bar uses color $code" (($raw -join "`n").Contains("$E[${code}m["))
+}
+
 # ── Summary ──
 Write-Host ''
 Write-Host "Results: $($script:Pass) passed, $($script:Fail) failed"
